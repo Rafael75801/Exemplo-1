@@ -1,0 +1,109 @@
+*{margin: 0; padding: 0; box-sizing: border-box;}
+
+:root{
+    --bg: #FAF9F6;
+    --primary-color: #00897B;
+    --secondary-color: #FAEBD7;
+    --white: #FAF8F5;
+    --grey: #22282A;
+}
+
+body{
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    background: var(--bg);
+}
+
+.header{
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--white);
+    border-bottom: 1px solid #eaeaea;
+    padding: 20px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.header-container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-container input{display: none;}
+.cor-diferente{color: var(--primary-color)};
+
+.escrita-logo-header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.titulo-header{font-family: 'Playfair Display';}
+
+.subtitulo-header{
+    font-size: 12px;
+    color: #777;
+}
+
+.lista-nav-header{
+    list-style: none;
+    display: flex;
+    gap: .8rem;
+}
+
+.lista-nav-header a{
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: .2s ease;
+    border-bottom: 2px solid transparent
+}
+
+.lista-nav-header a:hover{
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.search-icon{
+    font-size: 18px;
+    color: black;
+    text-decoration: none;
+}
+
+.search-icon:hover{
+    color: var(--primary-color)
+}
+
+@media screen and (max-width: 768px){
+     .header-container{
+        display: grid;
+        grid-template-columns: 50px 1fr 50px;
+        align-items: center;
+        text-align: center;
+    }
+    .lista-nav-header, .subtitulo-header{display: none;}
+
+    #btn-menu, #label-menu{display: block;}
+    .header-container label{cursor: pointer;}
+    .header-container i{padding: 20px;font-size: 1.5rem; color:var(--primary-color);}
+
+
+    #btn-menu:checked ~ #nav-bar ul{
+        display: block;
+    }
+
+    .lista-nav-header{
+        display: inline-block;
+        position: absolute;
+        margin-top: 150px;
+    }
+
+   
+}
